@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createViews} from '../frontend/js/views.js';
+const MODEL=JSON.parse(fs.readFileSync(new URL('../artifacts/fraud_model.json',import.meta.url),'utf8'));
+MODEL.coefficients=MODEL.features.map((feature,i)=>({feature,weight:MODEL.coef[i]}));
+MODEL.category=JSON.parse(fs.readFileSync(new URL('../artifacts/category_model.json',import.meta.url),'utf8'));
+const state={balances:{USD:247.5,LBP:450000,SAV:40},recipient:{USD:75,LBP:250000},frozen:false,transactions:[{id:'CD-X',name:'<script>alert(1)</script>',amount:180,currency:'USD',type:'card',category:'Shopping',status:'Pending',risk:99,flagged:true,date:new Date().toISOString()}]};
+const ui={mode:'customer',view:'home',filter:'All',query:'',hideBalance:false};
+const page=createViews(state,MODEL,ui).render();assert.match(page,/247\.50/);assert.match(page,/Payment needs review/);assert.doesNotMatch(page,/<script>alert/);
+ui.mode='admin';ui.view='model';const model=createViews(state,MODEL,ui).render();assert.match(model,/Random forest/);assert.match(model,/Confusion matrix/);assert.match(model,/False negative/);
+ui.view='alerts';const v=createViews(state,MODEL,ui);assert.equal(v.selectedRows().length,1);assert.match(v.render(),/High-risk transactions/);
+ui.view='audit';assert.match(createViews(state,MODEL,ui,[{time:new Date().toISOString(),action:"TRANSACTION_SCREENED",target:"CD-X"}]).render(),/TRANSACTION_SCREENED/);
+console.log('PASS: view rendering, sanitized merchant text, flagged alerts, model comparison, audit');

@@ -1,0 +1,126 @@
+{
+  "models": [
+    {
+      "name": "Logistic regression",
+      "threshold": 0.3,
+      "validation": {
+        "roc_auc": 0.8493,
+        "pr_auc": 0.4723,
+        "accuracy": 0.9225,
+        "precision": 0.4979,
+        "recall": 0.4245,
+        "f1": 0.4583,
+        "confusion_matrix": [
+          [
+            3203,
+            119
+          ],
+          [
+            160,
+            118
+          ]
+        ]
+      },
+      "test": {
+        "roc_auc": 0.8518,
+        "pr_auc": 0.4453,
+        "accuracy": 0.9244,
+        "precision": 0.5139,
+        "recall": 0.3993,
+        "f1": 0.4494,
+        "confusion_matrix": [
+          [
+            3217,
+            105
+          ],
+          [
+            167,
+            111
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Random forest",
+      "threshold": 0.35,
+      "validation": {
+        "roc_auc": 0.8235,
+        "pr_auc": 0.4447,
+        "accuracy": 0.9281,
+        "precision": 0.5508,
+        "recall": 0.3705,
+        "f1": 0.443,
+        "confusion_matrix": [
+          [
+            3238,
+            84
+          ],
+          [
+            175,
+            103
+          ]
+        ]
+      },
+      "test": {
+        "roc_auc": 0.8323,
+        "pr_auc": 0.4375,
+        "accuracy": 0.9256,
+        "precision": 0.5263,
+        "recall": 0.3597,
+        "f1": 0.4274,
+        "confusion_matrix": [
+          [
+            3232,
+            90
+          ],
+          [
+            178,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Gradient boosting",
+      "threshold": 0.25,
+      "validation": {
+        "roc_auc": 0.8398,
+        "pr_auc": 0.4594,
+        "accuracy": 0.9219,
+        "precision": 0.4937,
+        "recall": 0.4245,
+        "f1": 0.4565,
+        "confusion_matrix": [
+          [
+            3201,
+            121
+          ],
+          [
+            160,
+            118
+          ]
+        ]
+      },
+      "test": {
+        "roc_auc": 0.8475,
+        "pr_auc": 0.4395,
+        "accuracy": 0.9222,
+        "precision": 0.4957,
+        "recall": 0.4101,
+        "f1": 0.4488,
+        "confusion_matrix": [
+          [
+            3206,
+            116
+          ],
+          [
+            164,
+            114
+          ]
+        ]
+      }
+    }
+  ],
+  "deployed": "Logistic regression"
+}
+Merchant classifier held-out metrics: {'test_samples': 12, 'macro_f1': 0.7611, 'accuracy': 0.75}
